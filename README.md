@@ -39,19 +39,19 @@ codex exec resume --json <codex_thread_id> "Continue..."
 
 ## Repository layout
 
-- [docs/architecture.md](/Users/stong/Documents/New%20project/docs/architecture.md): message flow and state machine
-- [pyproject.toml](/Users/stong/Documents/New%20project/pyproject.toml): Python project metadata
-- [src/hermes_codex_bridge/models.py](/Users/stong/Documents/New%20project/src/hermes_codex_bridge/models.py): data models and status enums
-- [src/hermes_codex_bridge/store.py](/Users/stong/Documents/New%20project/src/hermes_codex_bridge/store.py): SQLite persistence
-- [src/hermes_codex_bridge/codex_worker.py](/Users/stong/Documents/New%20project/src/hermes_codex_bridge/codex_worker.py): Codex process runner and JSONL parser
-- [src/hermes_codex_bridge/router.py](/Users/stong/Documents/New%20project/src/hermes_codex_bridge/router.py): thread/session routing logic
-- [src/hermes_codex_bridge/main.py](/Users/stong/Documents/New%20project/src/hermes_codex_bridge/main.py): tiny local demo CLI
-- [src/hermes_codex_bridge/mcp_server.py](/Users/stong/Documents/New%20project/src/hermes_codex_bridge/mcp_server.py): stdio MCP server for Hermes
-- [src/hermes_codex_bridge/discord_bot.py](/Users/stong/Documents/New%20project/src/hermes_codex_bridge/discord_bot.py): Discord bot fallback that routes messages into the bridge
-- [src/hermes_codex_bridge/hermes_dispatch.py](/Users/stong/Documents/New%20project/src/hermes_codex_bridge/hermes_dispatch.py): Hermes gateway wrapper CLI that reads session context from `HERMES_SESSION_*`
-- [src/hermes_codex_bridge/workdir_map.py](/Users/stong/Documents/New%20project/src/hermes_codex_bridge/workdir_map.py): shared workdir resolution for Discord, Hermes, and session-specific routing
-- [examples/workdirs.json](/Users/stong/Documents/New%20project/examples/workdirs.json): sample guild/channel/thread -> workdir mapping
-- [hermes-skills/codex-bridge/SKILL.md](/Users/stong/Documents/New%20project/hermes-skills/codex-bridge/SKILL.md): optional Hermes external skill that teaches the model to use the wrapper command
+- [docs/architecture.md](docs/architecture.md): message flow and state machine
+- [pyproject.toml](pyproject.toml): Python project metadata
+- [src/hermes_codex_bridge/models.py](src/hermes_codex_bridge/models.py): data models and status enums
+- [src/hermes_codex_bridge/store.py](src/hermes_codex_bridge/store.py): SQLite persistence
+- [src/hermes_codex_bridge/codex_worker.py](src/hermes_codex_bridge/codex_worker.py): Codex process runner and JSONL parser
+- [src/hermes_codex_bridge/router.py](src/hermes_codex_bridge/router.py): thread/session routing logic
+- [src/hermes_codex_bridge/main.py](src/hermes_codex_bridge/main.py): tiny local demo CLI
+- [src/hermes_codex_bridge/mcp_server.py](src/hermes_codex_bridge/mcp_server.py): stdio MCP server for Hermes
+- [src/hermes_codex_bridge/discord_bot.py](src/hermes_codex_bridge/discord_bot.py): Discord bot fallback that routes messages into the bridge
+- [src/hermes_codex_bridge/hermes_dispatch.py](src/hermes_codex_bridge/hermes_dispatch.py): Hermes gateway wrapper CLI that reads session context from `HERMES_SESSION_*`
+- [src/hermes_codex_bridge/workdir_map.py](src/hermes_codex_bridge/workdir_map.py): shared workdir resolution for Discord, Hermes, and session-specific routing
+- [examples/workdirs.json](examples/workdirs.json): sample guild/channel/thread -> workdir mapping
+- [hermes-skills/codex-bridge/SKILL.md](hermes-skills/codex-bridge/SKILL.md): optional Hermes external skill that teaches the model to use the wrapper command
 
 ## Recommended production flow
 
@@ -87,7 +87,7 @@ There are two practical ways to wire Discord to Codex:
    Hermes already has a Discord gateway, and MCP tools are auto-injected into Hermes platform toolsets.
 
 2. Standalone Discord bot fallback
-   Run [discord_bot.py](/Users/stong/Documents/New%20project/src/hermes_codex_bridge/discord_bot.py) directly with `discord.py` and let it call the bridge without Hermes in the middle.
+   Run [discord_bot.py](src/hermes_codex_bridge/discord_bot.py) directly with `discord.py` and let it call the bridge without Hermes in the middle.
 
 Recommendation:
 
@@ -105,7 +105,7 @@ Why both exist:
 
 This repo now includes a thin Hermes-side wrapper:
 
-- [hermes_dispatch.py](/Users/stong/Documents/New%20project/src/hermes_codex_bridge/hermes_dispatch.py)
+- [hermes_dispatch.py](src/hermes_codex_bridge/hermes_dispatch.py)
 - console entrypoint: `hermes-codex-bridge-hermes-dispatch`
 
 What it does:
@@ -125,9 +125,9 @@ hermes-codex-bridge-hermes-dispatch --message "Fix the failing tests and explain
 
 ### Hermes patch
 
-To make the wrapper work from Hermes' `terminal` tool, the local Hermes source needs one tiny patch so terminal subprocesses receive the current session context. I already applied that patch on this machine in:
+To make the wrapper work from Hermes' `terminal` tool, Hermes' local terminal backend needs one tiny patch so terminal subprocesses receive the current session context. In a source checkout, that typically lives at:
 
-- `/Users/stong/.hermes/hermes-agent/tools/environments/local.py`
+- `<hermes-agent checkout>/tools/environments/local.py`
 
 The patch forwards these values into terminal child processes when they exist:
 
@@ -156,11 +156,11 @@ mcp_servers:
       - "-m"
       - "hermes_codex_bridge.mcp_server"
       - "--db"
-      - "/Users/stong/Documents/New project/bridge.db"
+      - "/path/to/hermes-codex-bridge/bridge.db"
       - "--codex-bin"
-      - "/Applications/Codex.app/Contents/Resources/codex"
+      - "/path/to/codex"
     env:
-      PYTHONPATH: "/Users/stong/Documents/New project/src"
+      PYTHONPATH: "/path/to/hermes-codex-bridge/src"
 ```
 
 If you install this package into a virtualenv or with `pip install -e .`, you can use the shorter form:
@@ -171,9 +171,9 @@ mcp_servers:
     command: "hermes-codex-bridge-mcp"
     args:
       - "--db"
-      - "/Users/stong/Documents/New project/bridge.db"
+      - "/path/to/hermes-codex-bridge/bridge.db"
       - "--codex-bin"
-      - "/Applications/Codex.app/Contents/Resources/codex"
+      - "/path/to/codex"
 ```
 
 Hermes will register the tools as:
@@ -244,12 +244,12 @@ Example:
 
 ```bash
 export DISCORD_BOT_TOKEN="..."
-export HCB_WORKDIR="/Users/stong/Documents/New project"
-export HCB_CODEX_BIN="/Applications/Codex.app/Contents/Resources/codex"
+export HCB_WORKDIR="/path/to/target-repo"
+export HCB_CODEX_BIN="/path/to/codex"
 python3 -m hermes_codex_bridge.discord_bot
 ```
 
-If you need different repos per guild/channel/thread, point `HCB_WORKDIR_MAP` at [examples/workdirs.json](/Users/stong/Documents/New%20project/examples/workdirs.json).
+If you need different repos per guild/channel/thread, point `HCB_WORKDIR_MAP` at [examples/workdirs.json](examples/workdirs.json).
 
 Routing behavior:
 
@@ -264,7 +264,7 @@ Routing behavior:
 Install the package so Hermes can call the wrapper command:
 
 ```bash
-python3 -m pip install -e /Users/stong/Documents/New\ project
+python3 -m pip install -e /path/to/hermes-codex-bridge
 ```
 
 Minimum environment:
@@ -276,9 +276,9 @@ Minimum environment:
 Example:
 
 ```bash
-export HCB_DB_PATH="/Users/stong/Documents/New project/bridge.db"
-export HCB_CODEX_BIN="/Applications/Codex.app/Contents/Resources/codex"
-export HCB_WORKDIR="/Users/stong/Documents/New project"
+export HCB_DB_PATH="/path/to/hermes-codex-bridge/bridge.db"
+export HCB_CODEX_BIN="/path/to/codex"
+export HCB_WORKDIR="/path/to/target-repo"
 hermes-codex-bridge-hermes-dispatch --message "Reply with exactly: wrapper-online"
 ```
 
@@ -298,14 +298,14 @@ If you need more granular routing, `HCB_WORKDIR_MAP` can also match by:
 
 ## Optional Hermes skill
 
-This repo also includes an external Hermes skill at [SKILL.md](/Users/stong/Documents/New%20project/hermes-skills/codex-bridge/SKILL.md).
+This repo also includes an external Hermes skill at [SKILL.md](hermes-skills/codex-bridge/SKILL.md).
 
 To expose it to Hermes, add this repo's skill directory to `~/.hermes/config.yaml`:
 
 ```yaml
 skills:
   external_dirs:
-    - "/Users/stong/Documents/New project/hermes-skills"
+    - "/path/to/hermes-codex-bridge/hermes-skills"
 ```
 
 That skill teaches Hermes when to use:
@@ -324,7 +324,7 @@ You can simulate a Discord thread with:
 python -m hermes_codex_bridge.main \
   --db ./bridge.db \
   --thread demo-thread \
-  --workdir /Users/stong/Documents/New\ project \
+  --workdir /path/to/target-repo \
   --message "Reply with exactly: hello-from-codex"
 ```
 

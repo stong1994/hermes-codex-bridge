@@ -1,15 +1,15 @@
 {
-  "default": "/Users/stong/Documents/New project",
+  "default": "/path/to/default-repo",
   "guilds": {
-    "123456789012345678": "/Users/stong/Documents/another-repo"
+    "123456789012345678": "/path/to/repo-for-a-guild"
   },
   "channels": {
-    "234567890123456789": "/Users/stong/Documents/project-for-a-channel"
+    "234567890123456789": "/path/to/repo-for-a-channel"
   },
   "threads": {
-    "345678901234567890": "/Users/stong/Documents/project-for-one-thread"
+    "345678901234567890": "/path/to/repo-for-one-thread"
   },
   "sessions": {
-    "agent:main:discord:channel:123456789012345678:345678901234567890": "/Users/stong/Documents/project-for-one-hermes-session"
+    "agent:main:discord:channel:123456789012345678:345678901234567890": "/path/to/repo-for-one-hermes-session"
   }
 }
