@@ -1,0 +1,25 @@
+[project]
+name = "hermes-codex-bridge"
+version = "0.1.0"
+description = "Minimal Discord -> Hermes -> Codex bridge scaffold with resumable thread/session mapping."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "discord.py>=2.4,<3",
+]
+
+[project.scripts]
+hermes-codex-bridge = "hermes_codex_bridge.main:main"
+hermes-codex-bridge-mcp = "hermes_codex_bridge.mcp_server:main"
+hermes-codex-bridge-discord = "hermes_codex_bridge.discord_bot:main"
+hermes-codex-bridge-hermes-dispatch = "hermes_codex_bridge.hermes_dispatch:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

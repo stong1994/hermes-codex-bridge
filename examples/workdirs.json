@@ -1,0 +1,15 @@
+{
+  "default": "/Users/stong/Documents/New project",
+  "guilds": {
+    "123456789012345678": "/Users/stong/Documents/another-repo"
+  },
+  "channels": {
+    "234567890123456789": "/Users/stong/Documents/project-for-a-channel"
+  },
+  "threads": {
+    "345678901234567890": "/Users/stong/Documents/project-for-one-thread"
+  },
+  "sessions": {
+    "agent:main:discord:channel:123456789012345678:345678901234567890": "/Users/stong/Documents/project-for-one-hermes-session"
+  }
+}
